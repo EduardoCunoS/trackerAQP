@@ -4,7 +4,11 @@ from .models import Empresa, Ruta, Recorrido, Paradero, RecorridoParadero
 #Algoritmo rutas
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from .utils import analizar_cercania_ruta, calcular_distancia
+from .utils import (
+    analizar_cercania_ruta,
+    calcular_distancia,
+    validar_solicitud_busqueda,
+)
 
 def empresas_list(request):
     """API endpoint que lista todas las empresas"""
@@ -84,11 +88,13 @@ def ruta_json(request, ruta_id):
 #Buscador rutas
 @api_view(['POST'])
 def buscar_rutas_view(request):
-    punto_a = request.data.get('punto_a') 
-    punto_b = request.data.get('punto_b')
-    
-    if not punto_a or not punto_b:
-        return Response({'error': 'Faltan coordenadas'}, status=400)
+    punto_a, punto_b, error_validacion = validar_solicitud_busqueda(
+        request.data.get('punto_a'),
+        request.data.get('punto_b'),
+    )
+
+    if error_validacion:
+        return Response({'error': error_validacion}, status=400)
 
     try:
         RADIO_METROS = 1000
@@ -100,7 +106,7 @@ def buscar_rutas_view(request):
         for rec in todos_recorridos:
             coordenadas_ruta = rec.coordenadas
             
-            if not coordenadas_ruta:
+            if not coordenadas_ruta or len(coordenadas_ruta) < 2:
                 continue
 
             datos_inicio = analizar_cercania_ruta(punto_a, coordenadas_ruta)
@@ -147,11 +153,13 @@ def buscar_rutas_view(request):
 
 @api_view(['POST'])
 def buscar_rutas_combinadas_view(request):
-    punto_a = request.data.get('punto_a') 
-    punto_b = request.data.get('punto_b')
-    
-    if not punto_a or not punto_b:
-        return Response({'error': 'Faltan coordenadas'}, status=400)
+    punto_a, punto_b, error_validacion = validar_solicitud_busqueda(
+        request.data.get('punto_a'),
+        request.data.get('punto_b'),
+    )
+
+    if error_validacion:
+        return Response({'error': error_validacion}, status=400)
 
     try:
         RADIO_METROS = 1000

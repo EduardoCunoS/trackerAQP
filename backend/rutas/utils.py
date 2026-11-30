@@ -1,6 +1,64 @@
 #rutas/utils.py
 import math
 
+
+def validar_punto(punto, nombre='punto'):
+    """
+    Valida que un punto cumpla la invariante VDM++ del tipo Punto:
+    lat en [-90, 90] y lng en [-180, 180], con valores numéricos finitos.
+    """
+    if not isinstance(punto, dict):
+        return None, f'{nombre} debe ser un objeto con coordenadas lat y lng'
+
+    if 'lat' not in punto or 'lng' not in punto:
+        return None, f'{nombre} debe incluir las claves lat y lng'
+
+    lat = punto.get('lat')
+    lng = punto.get('lng')
+
+    if isinstance(lat, bool) or isinstance(lng, bool):
+        return None, f'{nombre} tiene coordenadas inválidas'
+
+    try:
+        lat_val = float(lat)
+        lng_val = float(lng)
+    except (TypeError, ValueError):
+        return None, f'{nombre} debe contener valores numéricos en lat y lng'
+
+    if not (math.isfinite(lat_val) and math.isfinite(lng_val)):
+        return None, f'{nombre} debe contener coordenadas finitas'
+
+    if not (-90.0 <= lat_val <= 90.0):
+        return None, f'{nombre}: la latitud debe estar entre -90 y 90'
+
+    if not (-180.0 <= lng_val <= 180.0):
+        return None, f'{nombre}: la longitud debe estar entre -180 y 180'
+
+    return {'lat': lat_val, 'lng': lng_val}, None
+
+
+def validar_solicitud_busqueda(punto_a, punto_b):
+    """
+    Valida origen y destino según las invariantes de Punto y la precondición
+    A <> B especificadas en el modelo VDM++.
+    """
+    if not punto_a or not punto_b:
+        return None, None, 'Faltan coordenadas'
+
+    a_valido, error_a = validar_punto(punto_a, 'punto_a')
+    if error_a:
+        return None, None, error_a
+
+    b_valido, error_b = validar_punto(punto_b, 'punto_b')
+    if error_b:
+        return None, None, error_b
+
+    if a_valido['lat'] == b_valido['lat'] and a_valido['lng'] == b_valido['lng']:
+        return None, None, 'El punto de origen y el punto de destino deben ser distintos'
+
+    return a_valido, b_valido, None
+
+
 def calcular_distancia(punto1, punto2):
     """ (La función Haversine original se queda igual) """
     R = 6371000 
@@ -11,6 +69,7 @@ def calcular_distancia(punto1, punto2):
     dlon = lon2_rad - lon1_rad
     dlat = lat2_rad - lat1_rad
     a = math.sin(dlat / 2)**2 + math.cos(lat1_rad) * math.cos(lat2_rad) * math.sin(dlon / 2)**2
+    a = min(1.0, max(0.0, a))
     c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
     return R * c
 
