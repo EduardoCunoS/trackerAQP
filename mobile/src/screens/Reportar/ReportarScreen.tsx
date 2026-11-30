@@ -1,12 +1,13 @@
 // mobile/src/screens/Reportar/ReportarScreen.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   TouchableOpacity,
+  BackHandler,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import { PlusCircle, RotateCcw } from 'lucide-react-native';
@@ -25,6 +26,19 @@ const PASOS = [
 export const ReportarScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const [currentStep, setCurrentStep] = useState(1);
+
+  useEffect(() => {
+    const onBackPress = () => {
+      if (currentStep > 1) {
+        setCurrentStep((s) => s - 1);
+        return true;
+      }
+      return false;
+    };
+
+    const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    return () => subscription.remove();
+  }, [currentStep]);
 
   // Estado consolidado del reporte
   const [formData, setFormData] = useState<{
@@ -67,7 +81,7 @@ export const ReportarScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <StatusBar style="dark" />
       <View style={styles.container}>
         {/* HEADER */}

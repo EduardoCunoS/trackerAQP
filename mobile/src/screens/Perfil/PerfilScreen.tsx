@@ -7,11 +7,11 @@ import {
   TouchableOpacity,
   FlatList,
   StyleSheet,
-  SafeAreaView,
   ActivityIndicator,
   Alert,
   RefreshControl,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import {
   User,
@@ -92,7 +92,7 @@ export const PerfilScreen: React.FC = () => {
 
   if (authLoading) {
     return (
-      <SafeAreaView style={styles.centerContainer}>
+      <SafeAreaView style={styles.centerContainer} edges={['top', 'bottom']}>
         <ActivityIndicator size="large" color="#EA580C" />
       </SafeAreaView>
     );
@@ -101,7 +101,7 @@ export const PerfilScreen: React.FC = () => {
   // VISTA CUANDO EL USUARIO NO HA INICIADO SESIÓN
   if (!isAuthenticated) {
     return (
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
         <StatusBar style="dark" />
         <View style={styles.guestContainer}>
           <View style={styles.guestIconCircle}>
@@ -154,7 +154,7 @@ export const PerfilScreen: React.FC = () => {
   const fullName = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || 'Ciudadano';
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <StatusBar style="dark" />
       <View style={styles.container}>
         {/* HEADER DE PERFIL */}

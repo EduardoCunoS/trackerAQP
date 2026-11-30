@@ -9,6 +9,7 @@ import {
   FlatList,
   Dimensions,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MapView, { Polyline, Marker, Callout, PROVIDER_DEFAULT } from 'react-native-maps';
 import {
   ArrowLeft,
@@ -36,6 +37,7 @@ const AREQUIPA_REGION = {
 };
 
 export const RutaDetailMap: React.FC<RutaDetailMapProps> = ({ rutaId, onBack }) => {
+  const insets = useSafeAreaInsets();
   const [ruta, setRuta] = useState<RutaCompleta | null>(null);
   const [sentido, setSentido] = useState<'IDA' | 'VUELTA'>('IDA');
   const [loading, setLoading] = useState(true);
@@ -86,7 +88,12 @@ export const RutaDetailMap: React.FC<RutaDetailMapProps> = ({ rutaId, onBack }) 
   const fitRoute = () => {
     if (polylineCoords.length > 0 && mapRef.current) {
       mapRef.current.fitToCoordinates(polylineCoords, {
-        edgePadding: { top: 80, right: 40, bottom: 180, left: 40 },
+        edgePadding: {
+          top: insets.top + 130,
+          right: 40,
+          bottom: insets.bottom + 160,
+          left: 40,
+        },
         animated: true,
       });
     }
@@ -202,7 +209,7 @@ export const RutaDetailMap: React.FC<RutaDetailMapProps> = ({ rutaId, onBack }) 
       </MapView>
 
       {/* HEADER FLOTANTE CON TÍTULO DE LA RUTA */}
-      <View style={styles.topBar}>
+      <View style={[styles.topBar, { top: insets.top + 10 }]}>
         <TouchableOpacity style={styles.iconButton} onPress={onBack} activeOpacity={0.7}>
           <ArrowLeft size={20} color="#1F2937" />
         </TouchableOpacity>
@@ -222,7 +229,7 @@ export const RutaDetailMap: React.FC<RutaDetailMapProps> = ({ rutaId, onBack }) 
       </View>
 
       {/* SELECTOR FLOTANTE IDA / VUELTA */}
-      <View style={styles.sentidoSelectorContainer}>
+      <View style={[styles.sentidoSelectorContainer, { top: insets.top + 74 }]}>
         <View style={styles.sentidoSegment}>
           <TouchableOpacity
             style={[
@@ -269,7 +276,7 @@ export const RutaDetailMap: React.FC<RutaDetailMapProps> = ({ rutaId, onBack }) 
       </View>
 
       {/* BOTONES FLOTANTES DE ACCIÓN RÁPIDA (Centrar / Lista Paraderos) */}
-      <View style={styles.floatingActions}>
+      <View style={[styles.floatingActions, { bottom: insets.bottom + 95 }]}>
         <TouchableOpacity style={styles.fab} onPress={fitRoute} activeOpacity={0.8}>
           <Crosshair size={20} color="#1F2937" />
         </TouchableOpacity>
@@ -283,7 +290,7 @@ export const RutaDetailMap: React.FC<RutaDetailMapProps> = ({ rutaId, onBack }) 
       </View>
 
       {/* TARJETA / PANEL INFERIOR DE PARADEROS */}
-      <View style={styles.bottomCard}>
+      <View style={[styles.bottomCard, { bottom: insets.bottom + 12 }]}>
         <View style={styles.bottomCardHeader}>
           <View style={styles.paraderosCountBadge}>
             <MapPin size={14} color="#EA580C" />

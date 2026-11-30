@@ -1,6 +1,7 @@
 // mobile/src/screens/Rutas/RutasScreen.tsx
-import React, { useState } from 'react';
-import { View, StyleSheet, TouchableOpacity, Text, SafeAreaView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, StyleSheet, TouchableOpacity, Text, BackHandler } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Navigation } from 'lucide-react-native';
 import EmpresasList from './components/EmpresasList';
@@ -13,6 +14,24 @@ export const RutasScreen: React.FC = () => {
   const [selectedEmpresaNombre, setSelectedEmpresaNombre] = useState<string | undefined>(undefined);
   const [selectedRutaId, setSelectedRutaId] = useState<number | null>(null);
   const [showBuscarModal, setShowBuscarModal] = useState(false);
+
+  useEffect(() => {
+    const onBackPress = () => {
+      if (selectedRutaId !== null) {
+        setSelectedRutaId(null);
+        return true;
+      }
+      if (selectedEmpresaId !== null) {
+        setSelectedEmpresaId(null);
+        setSelectedEmpresaNombre(undefined);
+        return true;
+      }
+      return false;
+    };
+
+    const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    return () => subscription.remove();
+  }, [selectedRutaId, selectedEmpresaId]);
 
   const handleEmpresaClick = (empresaId: number, empresaNombre: string) => {
     setSelectedEmpresaId(empresaId);
@@ -35,7 +54,7 @@ export const RutasScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <StatusBar style="dark" />
       <View style={styles.container}>
         {selectedRutaId !== null ? (
