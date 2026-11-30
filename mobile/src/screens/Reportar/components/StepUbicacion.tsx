@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   ChevronRight,
 } from 'lucide-react-native';
+import { requestLocationPermission } from '../../../utils/permissions';
 
 interface StepUbicacionProps {
   initialData: {
@@ -82,12 +83,8 @@ export const StepUbicacion: React.FC<StepUbicacionProps> = ({
   const obtenerUbicacionActual = async () => {
     try {
       setLocating(true);
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert(
-          'Permiso de GPS denegado',
-          'Puedes tocar el mapa para indicar manualmente la ubicación del incidente.'
-        );
+      const hasPermission = await requestLocationPermission();
+      if (!hasPermission) {
         return;
       }
 

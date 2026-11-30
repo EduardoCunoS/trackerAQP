@@ -15,6 +15,7 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import { X, Camera, User, Phone, MapPin, Save } from 'lucide-react-native';
 import { updateProfile } from '../../../services/authService';
+import { requestMediaLibraryPermission } from '../../../utils/permissions';
 import { useAuth } from '../../../context/AuthContext';
 import { Profile } from '../../../types';
 
@@ -47,11 +48,8 @@ export const EditarPerfilModal: React.FC<EditarPerfilModalProps> = ({
 
   const handleSeleccionarFoto = async () => {
     try {
-      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert('Permiso denegado', 'Se requiere acceso a la galería para cambiar tu foto.');
-        return;
-      }
+      const hasPermission = await requestMediaLibraryPermission();
+      if (!hasPermission) return;
 
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],

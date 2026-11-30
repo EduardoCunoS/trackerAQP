@@ -18,6 +18,10 @@ import {
   ChevronRight,
   Info,
 } from 'lucide-react-native';
+import {
+  requestCameraPermission,
+  requestMediaLibraryPermission,
+} from '../../../utils/permissions';
 
 export interface ImagenAdjunta {
   uri: string;
@@ -45,14 +49,8 @@ export const StepImagenes: React.FC<StepImagenesProps> = ({
     }
 
     try {
-      const { status } = await ImagePicker.requestCameraPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert(
-          'Permiso denegado',
-          'Se necesita acceso a la cámara para tomar fotos de las evidencias.'
-        );
-        return;
-      }
+      const hasPermission = await requestCameraPermission();
+      if (!hasPermission) return;
 
       const result = await ImagePicker.launchCameraAsync({
         allowsEditing: true,
@@ -80,14 +78,8 @@ export const StepImagenes: React.FC<StepImagenesProps> = ({
     }
 
     try {
-      const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert(
-          'Permiso denegado',
-          'Se necesita acceso a la galería para seleccionar imágenes de evidencia.'
-        );
-        return;
-      }
+      const hasPermission = await requestMediaLibraryPermission();
+      if (!hasPermission) return;
 
       const remainingSlots = 5 - images.length;
       const result = await ImagePicker.launchImageLibraryAsync({
