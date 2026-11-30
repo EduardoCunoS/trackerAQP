@@ -6,17 +6,9 @@ import { Map, MessageSquare, PlusCircle, User } from 'lucide-react-native';
 import RutasScreen from '../screens/Rutas/RutasScreen';
 import ForoScreen from '../screens/Foro/ForoScreen';
 import ReportarScreen from '../screens/Reportar/ReportarScreen';
-import { View, Text, StyleSheet } from 'react-native';
+import PerfilScreen from '../screens/Perfil/PerfilScreen';
 
 const Tab = createBottomTabNavigator();
-
-// Placeholder temporal para apartados siguientes (Reportar y Perfil)
-const PlaceholderScreen = ({ title }: { title: string }) => (
-  <View style={styles.placeholderContainer}>
-    <Text style={styles.placeholderText}>{title}</Text>
-    <Text style={styles.placeholderSub}>En construcción para el siguiente apartado</Text>
-  </View>
-);
 
 export const AppNavigator: React.FC = () => {
   return (
@@ -68,7 +60,7 @@ export const AppNavigator: React.FC = () => {
 
         <Tab.Screen
           name="PerfilTab"
-          children={() => <PlaceholderScreen title="Módulo Perfil (Apartado D)" />}
+          component={PerfilScreen}
           options={{
             tabBarLabel: 'Perfil',
             tabBarIcon: ({ color, size }) => <User size={size} color={color} />,
@@ -78,25 +70,5 @@ export const AppNavigator: React.FC = () => {
     </NavigationContainer>
   );
 };
-
-const styles = StyleSheet.create({
-  placeholderContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#F9FAFB',
-    padding: 20,
-  },
-  placeholderText: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#111827',
-  },
-  placeholderSub: {
-    fontSize: 13,
-    color: '#6B7280',
-    marginTop: 6,
-  },
-});
 
 export default AppNavigator;
