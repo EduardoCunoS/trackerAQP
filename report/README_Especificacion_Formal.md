@@ -81,5 +81,5 @@ Las pruebas cubren Haversine, simetría, distancia A–B, cercanía a la ruta y 
 
 ## 6. Enlaces de la entrega
 
-• Video de la presentación: disponible en el Aula Virtual.
-• Repositorio del proyecto: contiene el código formal, las salidas y esta guía.
+• Repositorio GitHub: [github.com/EduardoCunoS/trackerAQP](https://github.com/EduardoCunoS/trackerAQP.git)
+• Video de la presentación: [carpeta de Google Drive](https://drive.google.com/drive/folders/12LM1C4U2NoC6nGncUWlnM0HbPulSpmJo?usp=sharing)

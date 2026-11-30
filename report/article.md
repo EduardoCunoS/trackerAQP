@@ -317,6 +317,13 @@ Adicionalmente, el modelo NuSMV es una abstracción del ciclo de la solicitud: n
 
 Como trabajo futuro se propone: (i) calcular la distancia punto-segmento para aproximar mejor la cercanía a la polilínea; (ii) incorporar la longitud mínima de segmento en la búsqueda combinada; (iii) completar la verificación demostrando formalmente las obligaciones de prueba; (iv) ampliar el modelo con cálculo de tiempo estimado y ordenamiento de resultados; (v) integrar los modelos VDM++ y NuSMV con la implementación web (Django y React); y (vi) ampliar los casos de prueba con datos reales de las rutas de Arequipa.
 
+## 12. Enlaces de la entrega
+
+- **Repositorio GitHub:** [github.com/EduardoCunoS/trackerAQP](https://github.com/EduardoCunoS/trackerAQP.git)
+- **Video de la presentación:** [carpeta de Google Drive](https://drive.google.com/drive/folders/12LM1C4U2NoC6nGncUWlnM0HbPulSpmJo?usp=sharing)
+
+El repositorio contiene el código de especificación formal, las salidas de VDMTools y NuSMV, y la guía `README_Especificacion_Formal.md`.
+
 ## Referencias
 
 1. J. S. Fitzgerald, P. G. Larsen y S. Sahara, "VDMTools: Advances in Support for Formal Modeling in VDM", *ACM SIGPLAN Notices*, vol. 43, n.º 2, pp. 3–11, 2008. DOI: 10.1145/1361213.1361214.

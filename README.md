@@ -128,6 +128,8 @@ npm run dev                     # http://localhost:5173
 • Modelo VDM++: [report/modelo_rutas.vdmpp](report/modelo_rutas.vdmpp)
 • Modelo NuSMV: [report/Ejercicio_Practico_4_GA/rutas.smv](report/Ejercicio_Practico_4_GA/rutas.smv)
 • Artículo y presentación final: [report/Entrega_Final_AQP.pdf](report/Entrega_Final_AQP.pdf)
+• Repositorio: [github.com/EduardoCunoS/trackerAQP](https://github.com/EduardoCunoS/trackerAQP.git)
+• Video de la presentación: [carpeta de Google Drive](https://drive.google.com/drive/folders/12LM1C4U2NoC6nGncUWlnM0HbPulSpmJo?usp=sharing)
 
 ## 📄 Licencia
 
