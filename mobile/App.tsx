@@ -1,20 +1,22 @@
+// mobile/App.tsx
+import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { initTokens } from './src/api/tokenStore';
+import RutasScreen from './src/screens/Rutas/RutasScreen';
 
 export default function App() {
+  useEffect(() => {
+    // Inicializar tokens en memoria desde SecureStore al arrancar
+    initTokens().catch((err) => {
+      console.warn('Error inicializando tokens:', err);
+    });
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <RutasScreen />
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
