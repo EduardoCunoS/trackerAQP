@@ -26,7 +26,6 @@ SECRET_KEY = 'django-insecure-wf3cy0azw@*rxf40*3y(*-4ha*r+b7py-zawwhi7#7x(6ug0+p
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-# Permitir conexiones desde localhost, emuladores móviles (10.0.2.2) y dispositivos físicos en la red local
 ALLOWED_HOSTS = ['*']
 
 
@@ -157,9 +156,15 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-]
+# Configuración de CORS
+# En desarrollo (DEBUG = True), permitimos todos los orígenes para facilitar la conexión desde
+# emuladores móviles, Expo (localhost:8081), dispositivos físicos y la app web (localhost:5173).
+if DEBUG:
+    CORS_ALLOW_ALL_ORIGINS = True
+else:
+    CORS_ALLOWED_ORIGINS = [
+        "http://localhost:5173",
+    ]
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
