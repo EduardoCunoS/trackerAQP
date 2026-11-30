@@ -32,11 +32,14 @@
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
-        "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION",
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -57,6 +60,11 @@
           "cameraPermission": "aqpTracker necesita acceso a tu cámara para tomar fotos de incidencias."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "bc1c52d9-5460-45b7-98e0-8a7f457dc736"
+      }
+    }
   }
 }
