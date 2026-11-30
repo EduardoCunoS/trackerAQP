@@ -2,13 +2,38 @@ from rest_framework import serializers
 from django.contrib.auth.models import User
 from django.db import IntegrityError
 from django.contrib.auth import authenticate
+from django.conf import settings
 from .models import Perfil
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+def build_media_url(file_field_or_url, request=None):
+    """Retorna la URL absoluta para un archivo de medios, compatible con aplicaciones móviles."""
+    default_avatar = settings.MEDIA_URL + 'usuarios/circulo-azul-usuario-blanco_78370-4707.avif'
+    if not file_field_or_url:
+        return request.build_absolute_uri(default_avatar) if request else default_avatar
+
+    try:
+        url = file_field_or_url.url
+    except Exception:
+        url = str(file_field_or_url)
+        if not url.startswith('http://') and not url.startswith('https://'):
+            if not url.startswith('/'):
+                url = settings.MEDIA_URL + url
+
+    if request and not (url.startswith('http://') or url.startswith('https://')):
+        return request.build_absolute_uri(url)
+    return url
+
 class PerfilSerializer(serializers.ModelSerializer):
+    foto = serializers.SerializerMethodField()
+
     class Meta:
         model = Perfil
         fields = ['telefono', 'direccion', 'foto']
+
+    def get_foto(self, obj):
+        request = self.context.get('request') if hasattr(self, 'context') else None
+        return build_media_url(obj.foto, request)
 
 class RegistroSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -60,7 +85,7 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
 class PerfilCompletoSerializer(serializers.ModelSerializer):
     telefono = serializers.CharField(required=False)
     direccion = serializers.CharField(required=False)
-    foto = serializers.ImageField(required=False)
+    foto = serializers.SerializerMethodField()
     first_name = serializers.CharField(source='user.first_name', required=False)
     last_name = serializers.CharField(source='user.last_name', required=False)
     email = serializers.EmailField(source='user.email', required=False)
@@ -69,13 +94,17 @@ class PerfilCompletoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Perfil
         fields = ['telefono', 'direccion', 'foto', 'first_name', 'last_name', 'email', 'date_joined']
-    
+
+    def get_foto(self, obj):
+        request = self.context.get('request') if hasattr(self, 'context') else None
+        return build_media_url(obj.foto, request)
 
 
 class PerfilUpdateSerializer(serializers.ModelSerializer):
    
     first_name = serializers.CharField(source='user.first_name', required=False)
     last_name = serializers.CharField(source='user.last_name', required=False)
+    foto = serializers.ImageField(required=False, allow_null=True)
 
     class Meta:
         model = Perfil
@@ -90,6 +119,12 @@ class PerfilUpdateSerializer(serializers.ModelSerializer):
                 setattr(user, attr, user_data[attr])
         user.save()
         return super().update(instance, validated_data)
+
+    def to_representation(self, instance):
+        ret = super().to_representation(instance)
+        request = self.context.get('request') if hasattr(self, 'context') else None
+        ret['foto'] = build_media_url(instance.foto, request)
+        return ret
 
     def validate(self, attrs):
         initial = getattr(self, 'initial_data', {}) or {}

@@ -51,7 +51,7 @@ class ComentarioSerializer(serializers.ModelSerializer):
 
     def get_respuestas(self, obj):
         qs = obj.respuestas.all().order_by('fecha_creacion')
-        return ComentarioSerializer(qs, many=True).data
+        return ComentarioSerializer(qs, many=True, context=self.context).data
 
 
 class TipoReaccionSerializer(serializers.ModelSerializer):
