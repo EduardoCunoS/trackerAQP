@@ -5,6 +5,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { Map, MessageSquare, PlusCircle, User } from 'lucide-react-native';
 import RutasScreen from '../screens/Rutas/RutasScreen';
 import ForoScreen from '../screens/Foro/ForoScreen';
+import ReportarScreen from '../screens/Reportar/ReportarScreen';
 import { View, Text, StyleSheet } from 'react-native';
 
 const Tab = createBottomTabNavigator();
@@ -58,7 +59,7 @@ export const AppNavigator: React.FC = () => {
 
         <Tab.Screen
           name="ReportarTab"
-          children={() => <PlaceholderScreen title="Módulo Reportar (Apartado C)" />}
+          component={ReportarScreen}
           options={{
             tabBarLabel: 'Reportar',
             tabBarIcon: ({ color, size }) => <PlusCircle size={size} color={color} />,
