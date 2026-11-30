@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { initTokens } from './src/api/tokenStore';
-import RutasScreen from './src/screens/Rutas/RutasScreen';
+import AppNavigator from './src/navigation/AppNavigator';
 
 export default function App() {
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
-      <RutasScreen />
+      <AppNavigator />
     </SafeAreaProvider>
   );
 }
