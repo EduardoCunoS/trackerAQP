@@ -1,6 +1,6 @@
 // mobile/src/api/axios.ts
 import axios, { InternalAxiosRequestConfig, AxiosResponse } from 'axios';
-import { API_BASE } from '../config/api';
+import { API_BASE, getApiBase } from '../config/api';
 import {
   getAccessToken,
   setAccessToken,
@@ -19,9 +19,10 @@ const api = axios.create({
   timeout: 15000,
 });
 
-// Interceptor de Petición: adjuntar Bearer token
+// Interceptor de Petición: sincronizar IP base y adjuntar Bearer token
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
+    config.baseURL = getApiBase();
     const token = getAccessToken();
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -82,7 +83,7 @@ api.interceptors.response.use(
 
         // Usar instancia limpia para evitar bucles de interceptor
         const plainAxios = axios.create({
-          baseURL: API_BASE,
+          baseURL: getApiBase(),
           headers: { 'Content-Type': 'application/json' },
           timeout: 10000,
         });
