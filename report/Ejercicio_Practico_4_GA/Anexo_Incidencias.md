@@ -2,7 +2,7 @@
 
 **Proyecto:** Sistema de Planificación de Viajes en Transporte Público (aqpTracker)
 
-Este anexo conserva el modelo de transición de estados del ciclo de vida de una incidencia como ejemplo complementario del proyecto. El modelo principal del Ejercicio Práctico 4 se enfoca en la búsqueda de rutas.
+Este anexo conserva el modelo de transición de estados del ciclo de vida de una incidencia como ejemplo complementario del proyecto. El modelo principal del proyecto se enfoca en la búsqueda de rutas.
 
 ## Objetivo
 

@@ -1,4 +1,4 @@
-# Ejercicio Práctico 4 — Sistema de Transición de Estados en NuSMV: Búsqueda de Rutas
+# Modelo de Transición de Estados en NuSMV: Búsqueda de Rutas
 
 **Proyecto:** Sistema de Planificación de Viajes en Transporte Público (aqpTracker)
 
