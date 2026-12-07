@@ -65,6 +65,8 @@ esac;
 
 Al iniciar una búsqueda válida, \texttt{rutas\_encontradas} se asigna de forma no determinista en \texttt{0..3} y \texttt{consultas} se incrementa; en los demás estados ambas variables conservan su valor. La asignación no determinista representa los posibles resultados del algoritmo, no su lógica interna. \texttt{solicitud} cambia solo en \texttt{inicio}, de modo que la entrada permanece estable durante la búsqueda.
 
+El dominio \texttt{0..10} se conserva como cota genérica del contador, mientras que la asignación concreta usa \texttt{0..3} porque el modelo abstracto solo necesita representar los resultados posibles 0, 1, 2 y 3. Valores mayores no cambian las propiedades verificadas, que distinguen únicamente cero rutas de al menos una ruta; si se quisiera comprobar un máximo exacto, habría que ampliar la asignación y las propiedades.
+
 \subsection{Propiedades LTL y resultados}
 \label{sec:nusmv-resultados}
 

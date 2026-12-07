@@ -70,7 +70,14 @@ Desde `backend/`:
 python manage.py test rutas -v 2
 ```
 
-Las pruebas cubren Haversine, simetría, distancia A–B, cercanía a la ruta y el umbral de transbordo.
+Las pruebas cubren Haversine, simetría, distancia A–B, cercanía a la ruta, el umbral de transbordo y la validación de puntos/solicitudes. Cobertura actual: 23 pruebas, `rutas/utils.py` al 100 % y total del módulo `rutas` al 57 %.
+
+Para reproducir la cobertura:
+
+```bash
+coverage run --source=rutas manage.py test rutas
+coverage report -m --include='rutas/utils.py'
+```
 
 ## 5. Alcance
 

@@ -5,6 +5,8 @@ from .utils import (
     analizar_cercania_ruta,
     calcular_distancia,
     encontrar_indice_mas_cercano,
+    validar_punto,
+    validar_solicitud_busqueda,
 )
 
 
@@ -101,3 +103,76 @@ class CercaniaTests(SimpleTestCase):
         p1 = {'lat': -16.3989, 'lng': -71.5370}
         p2 = {'lat': -16.3979, 'lng': -71.5370}
         self.assertGreater(calcular_distancia(p1, p2), 100.0)
+
+
+class ValidacionTests(SimpleTestCase):
+    def test_punto_valido(self):
+        punto, error = validar_punto({'lat': -16.3989, 'lng': -71.5370})
+        self.assertEqual(error, None)
+        self.assertEqual(punto, {'lat': -16.3989, 'lng': -71.5370})
+
+    def test_punto_no_es_diccionario(self):
+        punto, error = validar_punto([-16.3989, -71.5370])
+        self.assertIsNone(punto)
+        self.assertIn('objeto', error)
+
+    def test_punto_sin_claves(self):
+        punto, error = validar_punto({'lat': -16.3989})
+        self.assertIsNone(punto)
+        self.assertIn('lat y lng', error)
+
+    def test_punto_con_booleano(self):
+        punto, error = validar_punto({'lat': True, 'lng': -71.5370})
+        self.assertIsNone(punto)
+        self.assertIn('inválidas', error)
+
+    def test_punto_no_numerico(self):
+        punto, error = validar_punto({'lat': 'sur', 'lng': -71.5370})
+        self.assertIsNone(punto)
+        self.assertIn('numéricos', error)
+
+    def test_punto_infinito(self):
+        punto, error = validar_punto({'lat': float('inf'), 'lng': -71.5370})
+        self.assertIsNone(punto)
+        self.assertIn('finitas', error)
+
+    def test_latitud_fuera_de_rango(self):
+        punto, error = validar_punto({'lat': 91, 'lng': -71.5370})
+        self.assertIsNone(punto)
+        self.assertIn('latitud', error)
+
+    def test_longitud_fuera_de_rango(self):
+        punto, error = validar_punto({'lat': -16.3989, 'lng': 181})
+        self.assertIsNone(punto)
+        self.assertIn('longitud', error)
+
+    def test_solicitud_sin_coordenadas(self):
+        a, b, error = validar_solicitud_busqueda(None, {'lat': -16.4298, 'lng': -71.5192})
+        self.assertIsNone(a)
+        self.assertIsNone(b)
+        self.assertIn('Faltan', error)
+
+    def test_solicitud_con_origen_invalido(self):
+        a, b, error = validar_solicitud_busqueda({'lat': 91, 'lng': -71.5370}, {'lat': -16.4298, 'lng': -71.5192})
+        self.assertIsNone(a)
+        self.assertIsNone(b)
+        self.assertIn('punto_a', error)
+
+    def test_solicitud_con_destino_invalido(self):
+        a, b, error = validar_solicitud_busqueda({'lat': -16.3989, 'lng': -71.5370}, {'lat': -16.4298, 'lng': 181})
+        self.assertIsNone(a)
+        self.assertIsNone(b)
+        self.assertIn('punto_b', error)
+
+    def test_solicitud_con_puntos_iguales(self):
+        a, b, error = validar_solicitud_busqueda({'lat': -16.3989, 'lng': -71.5370}, {'lat': -16.3989, 'lng': -71.5370})
+        self.assertIsNone(a)
+        self.assertIsNone(b)
+        self.assertIn('distintos', error)
+
+    def test_solicitud_valida(self):
+        a, b, error = validar_solicitud_busqueda({'lat': -16.3989, 'lng': -71.5370}, {'lat': -16.4298, 'lng': -71.5192})
+        self.assertIsNone(error)
+        self.assertEqual(a, {'lat': -16.3989, 'lng': -71.5370})
+        self.assertEqual(b, {'lat': -16.4298, 'lng': -71.5192})
+

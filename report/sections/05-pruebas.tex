@@ -46,3 +46,33 @@ $3925.59$ m.
 \caption{Salida del intérprete de VDMTools 9.0.7 para los casos de prueba.}
 \label{fig:pruebas}
 \end{figure}
+
+
+\subsection{Cobertura de pruebas}
+\label{sec:cobertura}
+
+La cobertura de las 23 pruebas Python se midió con \texttt{coverage.py} sobre la ejecución de \texttt{manage.py test rutas}. La Tabla~\ref{tab:cobertura} resume los resultados. La cobertura de \texttt{rutas/utils.py}, donde se concentran Haversine y las funciones de cercanía, es del 100\,\%; la cobertura de \texttt{rutas/views.py} es baja porque las pruebas unitarias no levantan el cliente HTTP ni la base de datos. La cobertura total del módulo es del 57\,\% e incluye archivos que no forman parte de la lógica validada.
+
+\begin{table}[!t]
+\centering
+\caption{Cobertura de pruebas Python del módulo de rutas.}
+\label{tab:cobertura}
+\footnotesize
+\begin{tabular}{|l|c|p{3.8cm}|}
+\hline
+Archivo & Cobertura & Observación \\
+\hline
+\texttt{rutas/utils.py} & 100\,\% & Haversine y cercanía \\
+\hline
+\texttt{rutas/tests.py} & 100\,\% & Pruebas ejecutadas \\
+\hline
+\texttt{rutas/models.py} & 92\,\% & Modelos de datos \\
+\hline
+\texttt{rutas/views.py} & 9\,\% & Endpoints no cubiertos por pruebas unitarias \\
+\hline
+Total de \texttt{rutas} & 57\,\% & Incluye archivos no ejercitados \\
+\hline
+\end{tabular}
+\end{table}
+
+En VDM++, los casos P1, N1 y C1 ejercitan las siete funciones y operaciones públicas del modelo: \texttt{min2}, \texttt{distancia}, \texttt{distanciaPunto}, \texttt{cercaniaPunto}, \texttt{agregarRecorrido}, \texttt{buscarRutasDirectas} y \texttt{buscarRutasCombinadas}. En NuSMV, el modelo define cinco estados y siete transiciones; las ocho propiedades LTL verificadas cubren las transiciones de interés. Esta cobertura es funcional y estructural, no una demostración deductiva ni una métrica de cobertura del frontend.

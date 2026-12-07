@@ -249,6 +249,8 @@ esac;
 
 Al iniciar una búsqueda válida, `rutas_encontradas` se asigna de forma no determinista en `0..3` y `consultas` se incrementa; en los demás estados ambas variables conservan su valor. La asignación no determinista representa los posibles resultados del algoritmo, no su lógica interna. `solicitud` cambia solo en `inicio`, de modo que la entrada permanece estable durante la búsqueda.
 
+El dominio `0..10` se conserva como cota genérica del contador, mientras que la asignación concreta usa `0..3` porque el modelo abstracto solo necesita representar los resultados posibles 0, 1, 2 y 3. Valores mayores no cambian las propiedades verificadas, que distinguen únicamente cero rutas de al menos una ruta; si se quisiera comprobar un máximo exacto, habría que ampliar la asignación y las propiedades.
+
 ### 5.3 Propiedades LTL y resultados
 
 La verificación se realizó con NuSMV 2.7.1. Las ocho propiedades LTL verificadas son:
@@ -281,6 +283,20 @@ La validación del modelo se realizó ejecutando casos de prueba en el intérpre
 La distancia Haversine entre la Plaza de Armas y el Terminal Terrestre es de aproximadamente 3925.59 m. En el caso positivo, el recorrido contiene puntos exactamente en el origen y el destino, por lo que la distancia mínima es nula. En el caso negativo se usa un origen lejano, de modo que ningún recorrido cumple la restricción y el resultado es el conjunto vacío. En el caso combinado, dos recorridos comparten un punto de transbordo dentro del radio establecido. La distancia entre el origen y el destino se verifica con `s.distancia`; el resultado esperado es 3925.59 m.
 
 ![Salida del intérprete de VDMTools 9.0.7 para los casos de prueba](images/Casos_de_Prueba_Haversine.png)
+
+### 6.1 Cobertura de pruebas
+
+La cobertura de las 23 pruebas Python se midió con `coverage.py` sobre `manage.py test rutas`. La Tabla siguiente resume los resultados.
+
+| Archivo | Cobertura | Observación |
+|---------|-----------|-------------|
+| `rutas/utils.py` | 100 % | Haversine y cercanía |
+| `rutas/tests.py` | 100 % | Pruebas ejecutadas |
+| `rutas/models.py` | 92 % | Modelos de datos |
+| `rutas/views.py` | 9 % | Endpoints no cubiertos por pruebas unitarias |
+| Total de `rutas` | 57 % | Incluye archivos no ejercitados |
+
+En VDM++, los casos P1, N1 y C1 ejercitan las siete funciones y operaciones públicas del modelo: `min2`, `distancia`, `distanciaPunto`, `cercaniaPunto`, `agregarRecorrido`, `buscarRutasDirectas` y `buscarRutasCombinadas`. En NuSMV, el modelo define cinco estados y siete transiciones; las ocho propiedades LTL verificadas cubren las transiciones de interés. Esta cobertura es funcional y estructural, no una demostración deductiva ni una métrica de cobertura del frontend.
 
 ## 7. Resultados
 
